@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -8,7 +8,6 @@
     <title>The Vengeance</title>
 
     <script src="./js/sessao.js"></script>
-
     <link rel="stylesheet" href="./css/style.css" />
   </head>
 
@@ -16,55 +15,562 @@
     <header>
       <nav class="navbar">
         <div class="logo">
-          <img src="assets/icon/logo.png" alt="Logo Batman" />
+          <a href="index.html">
+            <img src="assets/icon/logo.png" alt="Logo Batman" />
+          </a>
         </div>
+
         <div class="nav-links">
           <ul>
-            <a href="">UNIVERSE</a>
-            <a href="">HISTORY</a>
-            <img src="assets/icon/charada.png" alt="Charada" />
-            <a href="">PERSONS</a>
-            <a href="">DASHBOARD</a>
+            <li><a href="#universe">UNIVERSE</a></li>
+            <li><a href="#history">HISTORY</a></li>
+            <li>
+              <a href="charada.html" class="charada-nav" title="Charada">
+                <img src="assets/icon/charada.png" alt="Charada" />
+              </a>
+            </li>
+            <li><a href="#persons">PERSONS</a></li>
+            <li><a href="#dashboard">DASHBOARD</a></li>
           </ul>
         </div>
-        <div class="nav-links">
+
+        <div class="nav-links auth-links">
           <a href="login.html">LOG-IN</a>
           <a href="cadastro.html">LOG-OUT</a>
         </div>
       </nav>
     </header>
 
-    <section class="entrada-section">
-      <img src="assets/imgs/entradaBatman.jpg" alt="" />
-    </section>
-    <!-- Seção Historia-->
-    <section class="historia-section">
-      <div class="historia-container">
-        <div class="historia-left">
-          <h1>History</h1>
-          <div class="buttons-historia">
-            <button class="btn-universe">UNIVERSE</button>
-            <button class="btn-batman">Batman</button>
+    <main>
+      <!-- Seção 1: Entrada em Tela Cheia (100vh) -->
+      <section class="entrada-section">
+        <img
+          class="bg-hero"
+          src="assets/imgs/entradaBatman.png"
+          alt="The Batman"
+        />
+
+        <div class="hero-gradient"></div>
+
+        <!-- Bloco News à direita -->
+        <div class="news-container">
+          <div class="news-controls">
+            <span id="news-counter" class="news-number">01</span>
+            <div class="news-bars">
+              <button
+                type="button"
+                class="bar active"
+                data-index="0"
+                aria-label="Notícia 1"
+              ></button>
+              <button
+                type="button"
+                class="bar"
+                data-index="1"
+                aria-label="Notícia 2"
+              ></button>
+            </div>
           </div>
-          <div class="carrossel-historia">
-            <div class="card-historia">
-              <img src="assets/imgs/piadaMortal.png" alt="Historia 1" />
-            </div>
-            <div class="card-historia">
-              <img src="assets/imgs/cavaleiroDasTrevas.png" alt="Historia 2" />
-            </div>
-            <div class="card-historia">
-              <img src="assets/imgs/quedaMorcego.png" alt="Historia 3" />
+
+          <div class="news-content">
+            <span class="news-label">News</span>
+            <div class="news-track" id="news-track">
+              <article class="news-card">
+                <img
+                  src="assets/imgs/news-coringa.jpg"
+                  alt="Coringa - A Piada Mortal"
+                />
+              </article>
+
+              <article class="news-card">
+                <img
+                  src="assets/imgs/news-morte-familia.jpg"
+                  alt="Batman: Morte em Família"
+                />
+              </article>
             </div>
           </div>
-          <p>It’s not who I am on the inside; it’s what I do that defines me.</p>
+        </div>
+      </section>
+
+      <!-- Seção 2: Unmask The Truth (Link para a Charada) -->
+      <section class="unmask-section">
+        <a
+          href="charada.html"
+          class="unmask-link"
+          title="Clique para decifrar a charada"
+        >
+          <img src="assets/imgs/unmask.png" alt="Unmask The Truth" />
+        </a>
+      </section>
+
+      <!-- Seção 3: Além da Máscara / Valores -->
+      <section class="valores-section" id="valores">
+        <div class="valores-container">
+          <!-- Coluna Esquerda: Card com Ilustração -->
+          <div class="valores-imagem">
+            <img
+              src="assets/imgs/bruceWayne.png"
+              alt="Bruce Wayne sem máscara"
+            />
+          </div>
+
+          <!-- Coluna Direita: Textos e Pilares -->
+          <div class="valores-conteudo">
+            <div class="valores-badge">
+              <span class="badge-red">POR QUE ME IDENTIFICO? / </span>
+              <span class="badge-white">VALORES</span>
+            </div>
+
+            <h2 class="valores-titulo">ALÉM DA MASCARA</h2>
+
+            <blockquote class="valores-citacao">
+              VOCÊ PODE ME DERRUBAR QUANTAS VEZES QUISER. EU VOU CONTINUAR
+              LEVANTANDO.
+            </blockquote>
+
+            <div class="valores-lista">
+              <div class="valor-item">
+                <img src="assets/icon/logo.png" alt="" class="valor-icone" />
+                <div class="valor-texto">
+                  <h3>AUTODOMÍNIO E DISCIPLINA</h3>
+                  <p>
+                    Sem superpoderes, o maior valor dele está no controle sobre a
+                    própria mente e o próprio corpo. Ele acredita que preparo,
+                    estudo e constância superam qualquer vantagem natural ou
+                    improviso.
+                  </p>
+                </div>
+              </div>
+
+              <div class="valor-item">
+                <img src="assets/icon/logo.png" alt="" class="valor-icone" />
+                <div class="valor-texto">
+                  <h3>COMPAIXÃO E CRENÇA NA REDENÇÃO</h3>
+                  <p>
+                    Por trás da postura fria e intimidadora, ele enxerga
+                    humanidade até nos vilões — muitas vezes tentando salvar,
+                    reabilitar ou estender a mão para quem já desistiu de si
+                    mesmo.
+                  </p>
+                </div>
+              </div>
+
+              <div class="valor-item">
+                <img src="assets/icon/logo.png" alt="" class="valor-icone" />
+                <div class="valor-texto">
+                  <h3>LEALDADE SILENCIOSA (AÇÕES ACIMA DE PALAVRAS):</h3>
+                  <p>
+                    Bruce tem dificuldade em demonstrar afeto falando, mas
+                    demonstra cuidando. Apesar da fama de lobo solitário, ele
+                    construiu uma família inteira (Alfred, Asa Noturna, Tim,
+                    Barbara) e faria qualquer coisa para protegê-los.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção 4: Cavaleiro das Trevas / Quem é o Batman? -->
+      <section class="cavaleiro-section" id="cavaleiro">
+        <div class="cavaleiro-container">
+          <!-- Coluna Esquerda: História e Criadores -->
+          <div class="cavaleiro-conteudo">
+            <div class="valores-badge">
+              <span class="badge-red">POR QUE ME IDENTIFICO? / </span>
+              <span class="badge-white">QUEM É O BATMAN?</span>
+            </div>
+
+            <h2 class="cavaleiro-titulo">CAVALEIRO DAS TREVAS</h2>
+
+            <blockquote class="cavaleiro-citacao">
+              EU SOU A VINGANÇA. EU SOU A NOITE. EU SOU O<br />
+              BATMAN!
+            </blockquote>
+
+            <p class="cavaleiro-descricao">
+              Forjado na tragédia do Beco do Crime, Bruce Wayne transformou o
+              trauma da morte de seus pais em uma cruzada implacável contra a
+              corrupção de Gotham City. Sem superpoderes, levou o corpo e a
+              mente ao limite da capacidade humana, unindo artes marciais,
+              intelecto de detetive e tecnologia de ponta para operar nas
+              sombras. Mais do que um vigilante, o Batman tornou-se um símbolo
+              psicológico: o terror que paralisa os criminosos e a última linha
+              de defesa dos inocentes. Guiado por um código moral rígido que o
+              proíbe de matar, ele caminha constantemente na linha tênue entre a
+              justiça e a própria escuridão.
+            </p>
+
+            <div class="criadores-bloco">
+              <span class="criadores-titulo">CRIADORES</span>
+              <div class="criadores-grid">
+                <div class="criador-card">
+                  <img src="assets/imgs/bobKane.png" alt="Bob Kane" />
+                  <span>BOB KANE</span>
+                </div>
+
+                <div class="criador-card">
+                  <img src="assets/imgs/billFinger.png" alt="Bill Finger" />
+                  <span>BILL FINGER</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Arte Vermelha do Batman -->
+          <div class="cavaleiro-arte">
+            <img
+              src="assets/imgs/cavaleiroTrevas.png"
+              alt="Arte Cavaleiro das Trevas"
+            />
+          </div>
         </div>
 
-        <div class="historia-right">
-          <img src="assets/imgs/batmanHistoriaRight.png" alt="Batman" />
-        </div>
-      </div>
-    </section>
+        <p class="cavaleiro-frase-rodape">
+          IT'S NOT WHO I AM ON THE INSIDE; IT'S WHAT I DO THAT DEFINES ME.
+        </p>
+      </section>
 
+      <!-- Seção 5: Quem Sou Eu? / Sobre Mim -->
+      <section class="sobre-section" id="sobre">
+        <div class="sobre-container">
+          <!-- Coluna Esquerda: Mosaico de 6 Fotos -->
+          <div class="sobre-galeria">
+            <div class="sobre-foto foto-principal">
+              <img src="assets/imgs/sobrePrincipal.png" alt="Foto principal" />
+            </div>
+
+            <div class="sobre-foto foto-pai">
+              <img src="assets/imgs/sobrePai.png" alt="Foto com meu pai" />
+            </div>
+
+            <div class="sobre-foto foto-irma">
+              <img src="assets/imgs/sobreIrma.png" alt="Foto com minha irmã" />
+            </div>
+
+            <div class="sobre-foto foto-dogs">
+              <img
+                src="assets/imgs/sobreDogs.png"
+                alt="Preta e Hércules - Labradores"
+              />
+            </div>
+
+            <div class="sobre-foto foto-mae">
+              <img src="assets/imgs/sobreMae.png" alt="Foto com minha mãe" />
+            </div>
+
+            <div class="sobre-foto foto-namorada">
+              <img
+                src="assets/imgs/sobreNamorada.png"
+                alt="Foto com minha namorada"
+              />
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Sobre Mim -->
+          <div class="sobre-conteudo">
+            <div class="valores-badge">
+              <span class="badge-red">POR QUE ME IDENTIFICO? / </span>
+              <span class="badge-white">SOBRE MIM</span>
+            </div>
+
+            <h2 class="sobre-titulo">QUEM SOU EU?</h2>
+
+            <blockquote class="sobre-citacao">
+              APAIXONADO PELA FAMÍLIA, CACHORROS E OS MEUS HOBBIES
+            </blockquote>
+
+            <div class="valores-lista sobre-lista">
+              <div class="valor-item">
+                <img src="assets/icon/logo.png" alt="" class="valor-icone" />
+                <div class="valor-texto">
+                  <h3>FAMILIA</h3>
+                  <p>
+                    Sou uma pessoa muito conectado com minha família que são
+                    minha base, esses sim são meus verdadeiros heróis, ver a
+                    história de vida e dedicação deles é o que me move todo dia,
+                    minha irmã é uma inspiração em relação a acreditar nos meus
+                    sonhos e acreditar em mim mesmo, minha mãe é a pessoa mais
+                    doce e de coração bom que eu conheço e meu pai é um exemplo
+                    de homem, trabalhador que prioriza a família acima de tudo,
+                    minha namorada é a pessoa que mais me incentiva e apoia em
+                    todas as minhas decisões e dificuldades, tenho como meta de
+                    vida construir nossa família e isso me move todos os dias.
+                  </p>
+                </div>
+              </div>
+
+              <div class="valor-item">
+                <img src="assets/icon/logo.png" alt="" class="valor-icone" />
+                <div class="valor-texto">
+                  <h3>DOGS</h3>
+                  <p>
+                    Meus cachorros são uma parte muito importante da minha vida,
+                    eu sempre amei animais e tenho uma conexão surreal com eles,
+                    são dois labradores um macho e uma femêa a preta e o
+                    hércules, são dogs muito dóceis, companheiros e eu tenho um
+                    amor incondicional por eles.
+                  </p>
+                </div>
+              </div>
+
+              <div class="valor-item">
+                <img src="assets/icon/logo.png" alt="" class="valor-icone" />
+                <div class="valor-texto">
+                  <h3>PERSONALIDADE</h3>
+                  <p>Sou uma pessoa</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção 6: Categorias / Persons (Family, Enemys, Batman) -->
+      <section class="persons-section" id="persons">
+        <div class="persons-container">
+          <!-- Card 1: Family -->
+          <article class="person-card">
+            <div class="person-imagem">
+              <img src="assets/imgs/card-family.png" alt="Bat-Family" />
+            </div>
+            <h3 class="person-titulo">FAMILY</h3>
+            <a
+              href="#personagens-detalhes"
+              class="btn-saiba-mais"
+              data-select-char="family"
+            >
+              <span>SAIBA MAIS</span>
+              <span class="seta">&rarr;</span>
+            </a>
+          </article>
+
+          <!-- Card 2: Enemys -->
+          <article class="person-card">
+            <div class="person-imagem">
+              <img src="assets/imgs/card-enemys.png" alt="Vilões de Gotham" />
+            </div>
+            <h3 class="person-titulo">ENEMYS</h3>
+            <a
+              href="#personagens-detalhes"
+              class="btn-saiba-mais"
+              data-select-char="joker"
+            >
+              <span>SAIBA MAIS</span>
+              <span class="seta">&rarr;</span>
+            </a>
+          </article>
+
+          <!-- Card 3: Batman -->
+          <article class="person-card">
+            <div class="person-imagem">
+              <img src="assets/imgs/card-batman.png" alt="The Batman" />
+            </div>
+            <h3 class="person-titulo">BATMAN</h3>
+            <a
+              href="#personagens-detalhes"
+              class="btn-saiba-mais"
+              data-select-char="batman"
+            >
+              <span>SAIBA MAIS</span>
+              <span class="seta">&rarr;</span>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Seção 7: Faixa de Filmes (Trilogia Cavaleiro das Trevas) -->
+      <section class="filmes-section" id="universe">
+        <div class="filmes-faixa">
+          <!-- Filme 1: Batman Begins -->
+          <article class="filme-card">
+            <div class="filme-poster">
+              <img
+                src="assets/imgs/filmeBatmanBegins.png"
+                alt="Batman Begins"
+              />
+            </div>
+            <div class="filme-info">
+              <div class="filme-detalhes">
+                <span class="filme-genero-topo">ACTION, ADVENCTURE</span>
+                <h3 class="filme-titulo">BATMAN BEGINS</h3>
+                <p class="filme-imdb">IMDB: <span>8.2</span></p>
+                <span class="filme-genero-base">ACTION, ADVENCTURE</span>
+              </div>
+              <a href="batman-begins.html" class="btn-filme-saiba">SAIBA MAIS</a>
+            </div>
+          </article>
+
+          <!-- Filme 2: The Dark Knight -->
+          <article class="filme-card">
+            <div class="filme-poster">
+              <img
+                src="assets/imgs/filmeDarkKnight.png"
+                alt="The Dark Knight"
+              />
+            </div>
+            <div class="filme-info">
+              <div class="filme-detalhes">
+                <span class="filme-genero-topo">ACTION, CRIME, DRAMA</span>
+                <h3 class="filme-titulo">THE DARK KNIGHT</h3>
+                <p class="filme-imdb">IMDB: <span>9.1</span></p>
+                <span class="filme-genero-base">ACTION, ADVENCTURE</span>
+              </div>
+              <a href="dark-knight.html" class="btn-filme-saiba">SAIBA MAIS</a>
+            </div>
+          </article>
+
+          <!-- Filme 3: The Dark Knight Rises -->
+          <article class="filme-card">
+            <div class="filme-poster">
+              <img
+                src="assets/imgs/filmeDarkKnightRises.png"
+                alt="The Dark Knight Rises"
+              />
+            </div>
+            <div class="filme-info">
+              <div class="filme-detalhes">
+                <span class="filme-genero-topo">ACTION, ADVENCTURE</span>
+                <h3 class="filme-titulo">THE DARK KNIGHT RISES</h3>
+                <p class="filme-imdb">IMDB: <span>8.4</span></p>
+                <span class="filme-genero-base">ACTION, ADVENCTURE</span>
+              </div>
+              <a href="dark-knight-rises.html" class="btn-filme-saiba"
+                >SAIBA MAIS</a
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Seção 8: Dossiê Interativo de Personagens -->
+      <section class="personagens-destaque-section" id="personagens-detalhes">
+        <div class="personagem-wrapper" id="personagem-wrapper">
+          <!-- Coluna Esquerda: Logo + Dossiê + Principais Aparições -->
+          <div class="personagem-esquerda">
+            <div class="personagem-logo-box">
+              <img
+                id="char-logo"
+                src="assets/imgs/logo-joker.png"
+                alt="Logo Joker"
+              />
+            </div>
+
+            <!-- Card Principal de Características -->
+            <div class="dossie-card">
+              <div class="dossie-item">
+                <span class="dossie-icone">&lt;?&gt;</span>
+                <div class="dossie-texto">
+                  <h3 id="label-campo-1">Nome</h3>
+                  <p id="valor-campo-1">Athur Flecky</p>
+                </div>
+              </div>
+
+              <div class="dossie-item">
+                <span class="dossie-icone">&lt;?&gt;</span>
+                <div class="dossie-texto">
+                  <h3 id="label-campo-2">Crimes</h3>
+                  <p id="valor-campo-2">
+                    Homicídio em massa, tortura, bioterrorismo, sequestro,
+                    cárcere privado, envenenamento, assalto à mão armada,
+                    extorsão, incêndio criminoso, destruição de propriedade,
+                    porte ilegal de explosivos, associação criminosa e fuga de
+                    prisão.
+                  </p>
+                </div>
+              </div>
+
+              <div class="dossie-item">
+                <span class="dossie-icone">&lt;?&gt;</span>
+                <div class="dossie-texto">
+                  <h3 id="label-campo-3">Primeira aparição</h3>
+                  <p id="valor-campo-3">BATMAN #1, 1940</p>
+                </div>
+              </div>
+
+              <div class="dossie-item">
+                <span class="dossie-icone">&lt;?&gt;</span>
+                <div class="dossie-texto">
+                  <h3 id="label-campo-4">History</h3>
+                  <p id="valor-campo-4">
+                    Outrora um comediante fracassado em Gotham, caiu em um
+                    tanque químico durante um assalto frustrado. O acidente
+                    embranqueceu sua pele, tingiu seus cabelos de verde e
+                    destruiu sua sanidade. Como o Coringa, virou o maior
+                    arqui-inimigo de Batman, espalhando caos e anarquia com
+                    humor sádico.
+                  </p>
+                </div>
+              </div>
+
+              <div class="dossie-acao">
+                <a href="quiz.html" class="btn-quiz">
+                  <span>Descubra com quem você se parece</span>
+                  <span class="seta">&rarr;</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Principais Aparições -->
+            <div class="aparicoes-bloco">
+              <span class="aparicoes-titulo">PRINCIPAIS APARIÇÕES</span>
+              <div class="aparicoes-grid" id="aparicoes-grid">
+                <!-- Preenchido dinamicamente pelo js/script.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Card Grande com Foto do Personagem -->
+          <div class="personagem-direita">
+            <div class="poster-card">
+              <h2 id="poster-titulo" class="poster-titulo">JOKER</h2>
+              <img
+                id="poster-img"
+                src="assets/imgs/poster-joker.png"
+                alt="Joker"
+              />
+              <div class="poster-tag" id="poster-tag">JOKER</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Seletor Lateral Clicável desta Seção -->
+        <aside class="seletor-lateral" aria-label="Selecionar personagem">
+          <button type="button" class="seletor-item" data-char="batman">
+            <span class="seletor-nome">BATMAN</span>
+            <span class="seletor-linha"></span>
+            <span class="seletor-bolinha"></span>
+          </button>
+
+          <button type="button" class="seletor-item" data-char="family">
+            <span class="seletor-nome">FAMILY</span>
+            <span class="seletor-linha"></span>
+            <span class="seletor-bolinha"></span>
+          </button>
+
+          <button type="button" class="seletor-item active" data-char="joker">
+            <span class="seletor-nome">JOKER</span>
+            <span class="seletor-linha"></span>
+            <span class="seletor-bolinha"></span>
+          </button>
+
+          <button type="button" class="seletor-item" data-char="riddler">
+            <span class="seletor-nome">RIDDLER</span>
+            <span class="seletor-linha"></span>
+            <span class="seletor-bolinha"></span>
+          </button>
+
+          <button type="button" class="seletor-item" data-char="penguin">
+            <span class="seletor-nome">PENGUIN</span>
+            <span class="seletor-linha"></span>
+            <span class="seletor-bolinha"></span>
+          </button>
+        </aside>
+      </section>
+    </main>
+
+    <script src="./js/script.js"></script>
   </body>
 </html>
