@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>The Vengeance - Profile</title>
+
+    <script src="./js/sessao.js"></script>
+    <link rel="stylesheet" href="./css/perfil.css" />
+  </head>
+
+  <body onload="carregarPerfil()">
+    <header>
+      <nav class="navbar">
+        <div class="logo">
+          <a href="index.html">
+            <img src="assets/icon/logo.png" alt="Logo Batman" />
+          </a>
+        </div>
+
+        <div class="nav-links">
+          <ul>
+            <li><a href="index.html#universe">UNIVERSE</a></li>
+            <li><a href="index.html#history">HISTORY</a></li>
+            <li>
+              <a href="charada.html" class="charada-nav" title="Charada">
+                <img src="assets/icon/charada.png" alt="Charada" />
+              </a>
+            </li>
+            <li><a href="index.html#persons">PERSONS</a></li>
+            <li><a href="dashboard.html">DASHBOARD</a></li>
+          </ul>
+        </div>
+
+        <a href="perfil.html" class="user-badge" id="header-user-badge">
+          <img
+            id="nav-usuario-avatar"
+            src="assets/icon/avatar-charada.png"
+            alt="Avatar"
+          />
+          <span id="nav-usuario-nome">BENATTE</span>
+        </a>
+      </nav>
+    </header>
+
+    <main class="perfil-main">
+      <div class="perfil-container">
+        <!-- Coluna Esquerda: Avatar Grande, Nome e Descrição -->
+        <section class="perfil-esquerda">
+          <div class="avatar-grande-box">
+            <img
+              id="perfil-avatar-grande"
+              src="assets/icon/avatar-charada.png"
+              alt="Foto de Perfil"
+            />
+          </div>
+
+          <h1 id="perfil-nome" class="perfil-nome">BENATTE</h1>
+
+          <div class="descricao-bloco">
+            <div class="descricao-topo">
+              <span class="descricao-label">Description</span>
+              <button
+                type="button"
+                id="btn-editar-descricao"
+                class="btn-editar-desc"
+              >
+                Trocar
+              </button>
+            </div>
+
+            <textarea
+              id="perfil-descricao"
+              class="perfil-descricao-texto"
+              maxlength="255"
+              rows="5"
+              readonly
+            >Artista homicida e agente do caos, o Príncipe Palhaço do Crime é a personificação de tudo aquilo contra o que Batman luta... e tudo aquilo que ele teme. Nenhum nome infunde tanto terror nos corações dos cidadãos de Gotham quanto o Coringa.</textarea>
+          </div>
+        </section>
+
+        <!-- Coluna Direita: Card Profile Page -->
+        <section class="perfil-card-direita">
+          <div class="perfil-form-conteudo">
+            <h2 class="perfil-titulo">Profile Page</h2>
+
+            <!-- Campo E-mail -->
+            <div class="campo-grupo">
+              <label for="perfil-email">E-mail</label>
+              <div class="input-box">
+                <input
+                  type="email"
+                  id="perfil-email"
+                  value="Benasdev@gmail.com"
+                  readonly
+                />
+                <button
+                  type="button"
+                  id="btn-trocar-email"
+                  class="btn-trocar"
+                >
+                  Trocar
+                </button>
+              </div>
+            </div>
+
+            <!-- Campo Senha -->
+            <div class="campo-grupo">
+              <label for="perfil-senha">Senha</label>
+              <div class="input-box">
+                <input
+                  type="password"
+                  id="perfil-senha"
+                  value="******"
+                  readonly
+                />
+                <button
+                  type="button"
+                  id="btn-trocar-senha"
+                  class="btn-trocar"
+                >
+                  Trocar
+                </button>
+              </div>
+            </div>
+
+            <!-- Grade de Ícones de Perfil -->
+            <div class="campo-grupo">
+              <span class="icons-label">Icons</span>
+              <div class="icons-grid" id="icons-grid">
+                <button
+                  type="button"
+                  class="icon-btn"
+                  data-img="assets/icon/avatar-asanoturna.png"
+                  title="Asa Noturna"
+                >
+                  <img
+                    src="assets/icon/avatar-asanoturna.png"
+                    alt="Asa Noturna"
+                  />
+                </button>
+
+                <button
+                  type="button"
+                  class="icon-btn"
+                  data-img="assets/icon/avatar-batman.png"
+                  title="Batman"
+                >
+                  <img src="assets/icon/avatar-batman.png" alt="Batman" />
+                </button>
+
+                <button
+                  type="button"
+                  class="icon-btn active"
+                  data-img="assets/icon/avatar-charada.png"
+                  title="Charada"
+                >
+                  <img src="assets/icon/avatar-charada.png" alt="Charada" />
+                </button>
+
+                <button
+                  type="button"
+                  class="icon-btn"
+                  data-img="assets/icon/avatar-coringa.png"
+                  title="Coringa"
+                >
+                  <img src="assets/icon/avatar-coringa.png" alt="Coringa" />
+                </button>
+
+                <button
+                  type="button"
+                  class="icon-btn"
+                  data-img="assets/icon/avatar-capuz.png"
+                  title="Capuz Vermelho"
+                >
+                  <img
+                    src="assets/icon/avatar-capuz.png"
+                    alt="Capuz Vermelho"
+                  />
+                </button>
+
+                <button
+                  type="button"
+                  class="icon-btn"
+                  data-img="assets/icon/avatar-pinguim.png"
+                  title="Pinguim"
+                >
+                  <img src="assets/icon/avatar-pinguim.png" alt="Pinguim" />
+                </button>
+              </div>
+            </div>
+
+            <p id="perfil-feedback" class="perfil-feedback"></p>
+          </div>
+
+          <button type="button" id="btn-exit" class="btn-exit">EXIT</button>
+        </section>
+      </div>
+    </main>
+
+    <script src="./js/perfil.js"></script>
+  </body>
+</html>

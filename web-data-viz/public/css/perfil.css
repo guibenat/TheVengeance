@@ -1,0 +1,411 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Roboto:wght@300;400&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Oswald', sans-serif;
+  background-color: #000000;
+  color: #ffffff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ================= NAVBAR ================= */
+header {
+  background-color: transparent;
+  height: 90px;
+  width: 100%;
+  position: relative;
+  z-index: 1000;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  padding: 0 36px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  width: 110px;
+  height: auto;
+  transition: transform 0.3s ease;
+}
+
+.logo img:hover {
+  transform: scale(1.05);
+}
+
+.nav-links ul {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  list-style: none;
+}
+
+.nav-links img {
+  height: 56px;
+  width: auto;
+  margin: 0 6px;
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.nav-links .charada-nav:hover img {
+  filter: drop-shadow(0 0 8px rgba(231, 43, 41, 0.85));
+  transform: scale(1.08);
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #e72b29;
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #ff3b39;
+  text-shadow: 0 0 8px rgba(209, 29, 29, 0.75);
+}
+
+/* Pílula do Usuário no Header */
+.user-badge {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 195px;
+  height: 42px;
+  padding: 4px 28px 4px 6px;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background-color: #070707;
+  text-decoration: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.user-badge:hover {
+  border-color: #e72b29;
+  box-shadow: 0 0 12px rgba(231, 43, 41, 0.35);
+}
+
+.user-badge img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.user-badge span {
+  flex: 1;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ================= CONTEÚDO PRINCIPAL ================= */
+.perfil-main {
+  max-width: 1320px;
+  margin: 0 auto;
+  min-height: calc(100vh - 90px);
+  display: flex;
+  align-items: center;
+  padding: 20px 5% 60px;
+}
+
+.perfil-container {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 80px;
+  align-items: center;
+}
+
+/* ================= COLUNA ESQUERDA ================= */
+.perfil-esquerda {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.avatar-grande-box {
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: #0d0d0d;
+  margin-bottom: 24px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.8);
+}
+
+.avatar-grande-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.perfil-nome {
+  font-size: 36px;
+  font-weight: 700;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.descricao-bloco {
+  width: 100%;
+  max-width: 390px;
+}
+
+.descricao-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.descricao-label {
+  font-size: 17px;
+  font-weight: 400;
+  color: #ffffff;
+  letter-spacing: 0.4px;
+}
+
+.btn-editar-desc {
+  background: transparent;
+  border: none;
+  color: #888888;
+  font-family: 'Roboto', sans-serif;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.btn-editar-desc:hover,
+.btn-editar-desc.salvando {
+  color: #e72b29;
+}
+
+.perfil-descricao-texto {
+  width: 100%;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #cccccc;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.5;
+  resize: none;
+  outline: none;
+  padding: 4px 0;
+  transition: border-color 0.25s ease, background-color 0.25s ease, padding 0.25s ease;
+}
+
+.perfil-descricao-texto.editavel {
+  background-color: #080808;
+  border-color: rgba(231, 43, 41, 0.65);
+  padding: 10px 12px;
+  color: #ffffff;
+}
+
+/* ================= COLUNA DIREITA (PROFILE CARD) ================= */
+.perfil-card-direita {
+  width: 100%;
+  min-height: 620px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 28px;
+  background-color: #040404;
+  padding: 36px 42px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.perfil-titulo {
+  font-size: 40px;
+  font-weight: 500;
+  color: #ffffff;
+  line-height: 1.1;
+  margin-bottom: 32px;
+}
+
+.campo-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.campo-grupo label,
+.icons-label {
+  font-size: 16px;
+  font-weight: 400;
+  color: #ffffff;
+  letter-spacing: 0.4px;
+}
+
+.input-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-color: #060606;
+  transition: border-color 0.25s ease;
+}
+
+.input-box:focus-within {
+  border-color: #e72b29;
+}
+
+.input-box input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #d8d8d8;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+}
+
+.input-box input:not([readonly]) {
+  color: #ffffff;
+}
+
+.btn-trocar {
+  background: transparent;
+  border: none;
+  color: #d8d8d8;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  padding-left: 12px;
+  transition: color 0.25s ease;
+}
+
+.btn-trocar:hover,
+.btn-trocar.salvando {
+  color: #e72b29;
+}
+
+/* Grade 3x2 de Ícones */
+.icons-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 66px);
+  gap: 16px 22px;
+  margin-top: 4px;
+}
+
+.icon-btn {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background-color: #111111;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.icon-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.icon-btn:hover {
+  transform: scale(1.06);
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+.icon-btn.active {
+  border-color: #e72b29;
+  box-shadow: 0 0 14px rgba(231, 43, 41, 0.55);
+}
+
+.perfil-feedback {
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  min-height: 20px;
+  color: #3ea63b;
+  margin-top: 4px;
+}
+
+/* Botão EXIT */
+.btn-exit {
+  width: 100%;
+  height: 54px;
+  border: none;
+  border-radius: 10px;
+  background-color: #6d0707;
+  color: #ffffff;
+  font-family: 'Oswald', sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.btn-exit:hover {
+  background-color: #9e0b0b;
+  transform: translateY(-2px);
+}
+
+/* ================= RESPONSIVIDADE ================= */
+@media (max-width: 1040px) {
+  .perfil-container {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .perfil-esquerda {
+    align-items: center;
+    text-align: center;
+  }
+
+  .avatar-grande-box {
+    width: 280px;
+    height: 280px;
+  }
+}
+
+@media (max-width: 680px) {
+  .navbar {
+    padding: 0 16px;
+  }
+
+  .nav-links ul {
+    gap: 18px;
+  }
+
+  .perfil-card-direita {
+    padding: 28px 22px;
+    min-height: auto;
+  }
+}

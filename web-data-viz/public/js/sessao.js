@@ -33,3 +33,21 @@ function finalizarAguardar(texto) {
     }
 }
 
+function verificarSessaoHeader() {
+  const nome = sessionStorage.NOME_USUARIO;
+  const avatar = sessionStorage.IMAGEM_PERFIL || 'assets/icon/avatar-charada.png';
+  const authContainer = document.querySelector('.navbar .auth-links');
+
+  if (!authContainer) return;
+
+  if (nome) {
+    authContainer.innerHTML = `
+      <a href="perfil.html" class="user-badge">
+        <img src="${avatar}" alt="Avatar" />
+        <span>${nome}</span>
+      </a>
+    `;
+  }
+}
+
+document.addEventListener('DOMContentLoaded', verificarSessaoHeader);
