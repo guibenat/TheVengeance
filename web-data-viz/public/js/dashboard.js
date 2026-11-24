@@ -110,13 +110,6 @@ function renderizarRadarChart(statsUsuario) {
 function preencherDashboard(dados) {
     const { statsUsuario, similar, outros, oposto } = dados;
 
-    const nomeUsuarioLogado = sessionStorage.NOME_USUARIO || "USUÁRIO";
-    document.getElementById("nav-nome-usuario").innerText = nomeUsuarioLogado;
-
-    const navAvatar = document.getElementById("nav-avatar-usuario");
-    navAvatar.src = similar.imagemUrl;
-    navAvatar.alt = similar.nome;
-
     const sidebarAvatar = document.getElementById("sidebar-avatar");
     sidebarAvatar.src = similar.imagemUrl;
     sidebarAvatar.alt = similar.nome;

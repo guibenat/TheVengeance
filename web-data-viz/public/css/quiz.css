@@ -16,12 +16,124 @@ body {
 /* Cabeçalho */
 .cabecalho {
     width: 100%;
-    height: 82px;
+    height: 90px;
     padding: 0 48px;
     border-bottom: 1px solid #555555;
     display: flex;
     align-items: center;
     justify-content: space-between;
+}
+
+/* Navbar padrão da home */
+.cabecalho .navbar {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    padding-right: 40px;
+    font-family: 'Oswald', sans-serif;
+}
+
+.cabecalho .logo {
+    height: 100%;
+    width: 130px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+.cabecalho .logo img {
+    width: 115px;
+    height: auto;
+    transition: transform 0.3s ease;
+}
+
+.cabecalho .logo img:hover {
+    transform: scale(1.05);
+}
+
+.cabecalho .nav-links {
+    display: flex;
+    align-items: center;
+}
+
+.cabecalho .nav-links ul {
+    display: flex;
+    align-items: center;
+    gap: 45px;
+    list-style: none;
+}
+
+.cabecalho .nav-links ul img {
+    height: 60px;
+    width: auto;
+    margin: 0 10px;
+    transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.cabecalho .nav-links .charada-nav:hover img {
+    filter: drop-shadow(0 0 8px rgba(231, 43, 41, 0.85));
+    transform: scale(1.08);
+}
+
+.cabecalho .nav-links a {
+    text-decoration: none;
+    color: #e72b29;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.cabecalho .nav-links a:hover {
+    color: #ff3b39;
+    text-shadow: 0 0 8px rgba(209, 29, 29, 0.75);
+}
+
+.cabecalho .navbar .auth-links {
+    gap: 30px;
+}
+
+/* Pílula do Usuário */
+.user-badge {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 195px;
+    height: 42px;
+    padding: 4px 28px 4px 6px;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background-color: #070707;
+    text-decoration: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.user-badge:hover {
+    border-color: #e72b29;
+    box-shadow: 0 0 12px rgba(231, 43, 41, 0.35);
+}
+
+.user-badge img {
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+.user-badge span {
+    flex: 1;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+    color: #ffffff;
+    letter-spacing: 1px;
+    text-transform: uppercase;
 }
 
 .link-logo {
@@ -190,7 +302,25 @@ body {
 /* Responsividade */
 @media (max-width: 768px) {
     .cabecalho {
-        padding: 0 20px;
+        padding: 12px 20px;
+        height: auto;
+        min-height: 90px;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .cabecalho .navbar {
+        padding-right: 0;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .cabecalho .nav-links ul {
+        gap: 16px;
+    }
+
+    .cabecalho .nav-links ul img {
+        height: 44px;
     }
 
     .card-corpo {

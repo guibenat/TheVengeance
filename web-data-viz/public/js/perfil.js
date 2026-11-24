@@ -1,4 +1,5 @@
-const AVATAR_PADRAO = 'assets/icon/avatar-charada.png';
+const AVATAR_PADRAO = 'assets/personagens/resultRiddler.png';
+let avatarSelecionado = AVATAR_PADRAO;
 
 function mostrarFeedback(texto, erro = false) {
   const feedbackEl = document.getElementById('perfil-feedback');
@@ -13,6 +14,8 @@ function mostrarFeedback(texto, erro = false) {
 }
 
 function atualizarImagensAvatar(novaUrl) {
+  avatarSelecionado = novaUrl;
+
   const avatarGrande = document.getElementById('perfil-avatar-grande');
   const avatarHeader = document.getElementById('nav-usuario-avatar');
 
@@ -24,22 +27,29 @@ function atualizarImagensAvatar(novaUrl) {
   });
 }
 
-async function salvarCampoNoBanco(dadosAtualizados) {
+async function enviarDadosParaBanco(novaSenha = null) {
   const idUsuario = sessionStorage.ID_USUARIO;
 
-  // Atualiza sempre no sessionStorage para refletir imediatamente nas outras telas
-  if (dadosAtualizados.email !== undefined) {
-    sessionStorage.EMAIL_USUARIO = dadosAtualizados.email;
-  }
-  if (dadosAtualizados.descricao !== undefined) {
-    sessionStorage.DESCRICAO_USUARIO = dadosAtualizados.descricao;
-  }
-  if (dadosAtualizados.imagemUrlPerfil !== undefined) {
-    sessionStorage.IMAGEM_PERFIL = dadosAtualizados.imagemUrlPerfil;
+  const nome = document.getElementById('perfil-nome').value.trim();
+  const email = document.getElementById('perfil-email').value.trim();
+  const descricao = document.getElementById('perfil-descricao').value.trim();
+  const imagemUrlPerfil = avatarSelecionado;
+
+  if (!idUsuario) {
+    mostrarFeedback('Faça login para salvar no banco de dados.', true);
+    return false;
   }
 
-  // Se houver sessão ativa no back-end Node.js, envia o PUT para a tabela usuario
-  if (!idUsuario) return;
+  const payload = {
+    nome,
+    email,
+    descricao,
+    imagemUrlPerfil,
+  };
+
+  if (novaSenha) {
+    payload.senha = novaSenha;
+  }
 
   try {
     const resposta = await fetch(`/usuarios/atualizar/${idUsuario}`, {
@@ -47,14 +57,25 @@ async function salvarCampoNoBanco(dadosAtualizados) {
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify(dadosAtualizados),
+      body: JSON.stringify(payload),
     });
 
     if (!resposta.ok) {
-      throw new Error('Falha ao atualizar no servidor');
+      throw new Error('Erro ao salvar no banco de dados');
     }
+
+    sessionStorage.NOME_USUARIO = nome;
+    sessionStorage.EMAIL_USUARIO = email;
+    sessionStorage.DESCRICAO_USUARIO = descricao;
+    sessionStorage.IMAGEM_PERFIL = imagemUrlPerfil;
+
+    const navNome = document.getElementById('nav-usuario-nome');
+    if (navNome) navNome.textContent = nome;
+    return true;
   } catch (erro) {
-    console.warn('Atualizado localmente na sessão:', erro);
+    console.error(erro);
+    mostrarFeedback('Erro ao conectar com o banco de dados.', true);
+    return false;
   }
 }
 
@@ -66,8 +87,9 @@ function carregarPerfil() {
     document.getElementById('perfil-descricao').value;
   const imagemPerfil = sessionStorage.IMAGEM_PERFIL || AVATAR_PADRAO;
 
-  document.getElementById('perfil-nome').textContent = nome;
-  document.getElementById('nav-usuario-nome').textContent = nome;
+  document.getElementById('perfil-nome').value = nome;
+  const navNomeHeader = document.getElementById('nav-usuario-nome');
+  if (navNomeHeader) navNomeHeader.textContent = nome;
   document.getElementById('perfil-email').value = email;
   document.getElementById('perfil-descricao').value = descricao;
 
@@ -75,7 +97,36 @@ function carregarPerfil() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  /* ===== 1. TROCAR DESCRIÇÃO ===== */
+  const btnTrocarNome = document.getElementById('btn-trocar-nome');
+  const inputNome = document.getElementById('perfil-nome');
+
+  btnTrocarNome.addEventListener('click', async () => {
+    const estaReadonly = inputNome.hasAttribute('readonly');
+
+    if (estaReadonly) {
+      inputNome.removeAttribute('readonly');
+      inputNome.classList.add('editavel');
+      inputNome.focus();
+      btnTrocarNome.textContent = 'Salvar';
+      btnTrocarNome.classList.add('salvando');
+    } else {
+      if (!inputNome.value.trim()) {
+        mostrarFeedback('O nome não pode ficar vazio.', true);
+        return;
+      }
+
+      inputNome.setAttribute('readonly', true);
+      inputNome.classList.remove('editavel');
+      btnTrocarNome.textContent = 'Trocar';
+      btnTrocarNome.classList.remove('salvando');
+
+      const salvou = await enviarDadosParaBanco();
+      if (salvou) {
+        mostrarFeedback('Nome salvo no banco de dados!');
+      }
+    }
+  });
+
   const btnEditarDesc = document.getElementById('btn-editar-descricao');
   const txtDescricao = document.getElementById('perfil-descricao');
 
@@ -89,18 +140,18 @@ document.addEventListener('DOMContentLoaded', () => {
       btnEditarDesc.textContent = 'Salvar';
       btnEditarDesc.classList.add('salvando');
     } else {
-      const novaDescricao = txtDescricao.value.trim();
       txtDescricao.setAttribute('readonly', true);
       txtDescricao.classList.remove('editavel');
       btnEditarDesc.textContent = 'Trocar';
       btnEditarDesc.classList.remove('salvando');
 
-      await salvarCampoNoBanco({ descricao: novaDescricao });
-      mostrarFeedback('Descrição atualizada com sucesso!');
+      const salvou = await enviarDadosParaBanco();
+      if (salvou) {
+        mostrarFeedback('Descrição salva no banco de dados!');
+      }
     }
   });
 
-  /* ===== 2. TROCAR E-MAIL ===== */
   const btnTrocarEmail = document.getElementById('btn-trocar-email');
   const inputEmail = document.getElementById('perfil-email');
 
@@ -124,12 +175,13 @@ document.addEventListener('DOMContentLoaded', () => {
       btnTrocarEmail.textContent = 'Trocar';
       btnTrocarEmail.classList.remove('salvando');
 
-      await salvarCampoNoBanco({ email: novoEmail });
-      mostrarFeedback('E-mail atualizado com sucesso!');
+      const salvou = await enviarDadosParaBanco();
+      if (salvou) {
+        mostrarFeedback('E-mail salvo no banco de dados!');
+      }
     }
   });
 
-  /* ===== 3. TROCAR SENHA ===== */
   const btnTrocarSenha = document.getElementById('btn-trocar-senha');
   const inputSenha = document.getElementById('perfil-senha');
 
@@ -157,23 +209,25 @@ document.addEventListener('DOMContentLoaded', () => {
       btnTrocarSenha.textContent = 'Trocar';
       btnTrocarSenha.classList.remove('salvando');
 
-      await salvarCampoNoBanco({ senha: novaSenha });
-      mostrarFeedback('Senha alterada com sucesso!');
+      const salvou = await enviarDadosParaBanco(novaSenha);
+      if (salvou) {
+        mostrarFeedback('Senha atualizada no banco de dados!');
+      }
     }
   });
 
-  /* ===== 4. TROCAR ÍCONE DO PERFIL ===== */
   document.querySelectorAll('.icon-btn').forEach((botao) => {
     botao.addEventListener('click', async () => {
       const novaImagem = botao.dataset.img;
       atualizarImagensAvatar(novaImagem);
 
-      await salvarCampoNoBanco({ imagemUrlPerfil: novaImagem });
-      mostrarFeedback('Ícone de perfil atualizado!');
+      const salvou = await enviarDadosParaBanco();
+      if (salvou) {
+        mostrarFeedback('Foto de perfil salva no banco de dados!');
+      }
     });
   });
 
-  /* ===== 5. BOTÃO EXIT (LOGOUT) ===== */
   document.getElementById('btn-exit').addEventListener('click', () => {
     sessionStorage.clear();
     window.location.href = 'login.html';

@@ -298,62 +298,126 @@ img[src=""] {
     gap: 20px;
 }
 
-/* Navbar Superior */
+/* Navbar Superior - padrão da home */
 .navbar-superior {
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 
-.menu-links {
-    flex: 1;
+.navbar-superior .navbar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 90px;
+    padding: 0 20px;
+    font-family: 'Oswald', sans-serif;
+}
+
+.navbar-superior .logo {
+    height: 100%;
+    width: 130px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+.navbar-superior .logo img {
+    width: 115px;
+    height: auto;
+    transition: transform 0.3s ease;
+}
+
+.navbar-superior .logo img:hover {
+    transform: scale(1.05);
+}
+
+.navbar-superior .nav-links {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 36px;
 }
 
-.nav-item {
-    color: #8f0000;
+.navbar-superior .nav-links ul {
+    display: flex;
+    align-items: center;
+    gap: 45px;
+    list-style: none;
+}
+
+.navbar-superior .nav-links ul img {
+    height: 60px;
+    width: auto;
+    margin: 0 10px;
+    transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.navbar-superior .nav-links .charada-nav:hover img {
+    filter: drop-shadow(0 0 8px rgba(231, 43, 41, 0.85));
+    transform: scale(1.08);
+}
+
+.navbar-superior .nav-links a {
     text-decoration: none;
+    color: #e72b29;
     font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 0.8px;
-    transition: color 0.2s ease;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
 }
 
-.nav-item:hover,
-.nav-item.ativo {
-    color: #cc0000;
+.navbar-superior .nav-links a:hover {
+    color: #ff3b39;
+    text-shadow: 0 0 8px rgba(209, 29, 29, 0.75);
 }
 
-.icone-nav-centro {
-    width: 26px;
-    height: 26px;
-    object-fit: contain;
-    display: block;
+.navbar-superior .nav-links a.active {
+    color: #ffffff;
 }
 
-.pill-usuario {
+.navbar-superior .navbar .auth-links {
+    gap: 30px;
+    padding-right: 30px;
+}
+
+/* Pílula do Usuário */
+.user-badge {
     display: flex;
     align-items: center;
     gap: 14px;
-    border: 1px solid #3a3a3a;
-    border-radius: 999px;
+    min-width: 195px;
+    height: 42px;
     padding: 4px 28px 4px 6px;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background-color: #070707;
+    text-decoration: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.avatar-nav {
-    width: 28px;
-    height: 28px;
+.user-badge:hover {
+    border-color: #e72b29;
+    box-shadow: 0 0 12px rgba(231, 43, 41, 0.35);
+}
+
+.user-badge img {
+    width: 32px;
+    height: 32px;
+    margin: 0;
     border-radius: 50%;
     object-fit: cover;
+    display: block;
 }
 
-.nome-nav {
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: 0.6px;
+.user-badge span {
+    flex: 1;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+    color: #ffffff;
+    letter-spacing: 1px;
     text-transform: uppercase;
 }
 
@@ -589,6 +653,21 @@ img[src=""] {
 @media (max-width: 1100px) {
     .layout-dashboard {
         flex-direction: column;
+    }
+
+    .navbar-superior .navbar {
+        height: auto;
+        padding: 12px 16px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .navbar-superior .nav-links ul {
+        gap: 18px;
+    }
+
+    .navbar-superior .nav-links ul img {
+        height: 44px;
     }
 
     .sidebar-perfil {

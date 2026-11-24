@@ -21,3 +21,22 @@ module.exports = {
     autenticar,
     cadastrar
 };
+function atualizar(idUsuario, nome, email, descricao, imagemUrlPerfil, senha) {
+    var nomeFormatado = nome.replace(/'/g, "''");
+    var emailFormatado = email.replace(/'/g, "''");
+    var descricaoFormatada = descricao ? descricao.replace(/'/g, "''") : "";
+    var imagemFormatada = imagemUrlPerfil ? imagemUrlPerfil.replace(/'/g, "''") : "";
+
+    var instrucaoSql = `
+        UPDATE usuario 
+        SET nome = '${nomeFormatado}', 
+            email = '${emailFormatado}', 
+            descricao = '${descricaoFormatada}', 
+            imagemUrlPerfil = '${imagemFormatada}'
+            ${senha ? `, senha = '${senha.replace(/'/g, "''")}'` : ""}
+        WHERE idUsuario = ${idUsuario};
+    `;
+
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}

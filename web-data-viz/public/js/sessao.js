@@ -35,7 +35,7 @@ function finalizarAguardar(texto) {
 
 function verificarSessaoHeader() {
   const nome = sessionStorage.NOME_USUARIO;
-  const avatar = sessionStorage.IMAGEM_PERFIL || 'assets/icon/avatar-charada.png';
+  const avatar = sessionStorage.IMAGEM_PERFIL || 'assets/personagens/resultRiddler.png';
   const authContainer = document.querySelector('.navbar .auth-links');
 
   if (!authContainer) return;
@@ -43,8 +43,8 @@ function verificarSessaoHeader() {
   if (nome) {
     authContainer.innerHTML = `
       <a href="perfil.html" class="user-badge">
-        <img src="${avatar}" alt="Avatar" />
-        <span>${nome}</span>
+        <img id="nav-usuario-avatar" src="${avatar}" alt="Avatar" />
+        <span id="nav-usuario-nome">${nome}</span>
       </a>
     `;
   }

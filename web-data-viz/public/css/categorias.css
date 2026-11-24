@@ -28,16 +28,20 @@ header {
   justify-content: space-between;
   align-items: center;
   height: 100%;
-  padding: 0 36px;
+  padding: 0 20px;
 }
 
 .logo {
+  height: 100%;
+  width: 130px;
   display: flex;
+  justify-content: center;
   align-items: center;
+  padding: 10px;
 }
 
 .logo img {
-  width: 110px;
+  width: 115px;
   height: auto;
   transition: transform 0.3s ease;
 }
@@ -46,17 +50,22 @@ header {
   transform: scale(1.05);
 }
 
+.nav-links {
+  display: flex;
+  align-items: center;
+}
+
 .nav-links ul {
   display: flex;
   align-items: center;
-  gap: 48px;
+  gap: 45px;
   list-style: none;
 }
 
 .nav-links img {
-  height: 56px;
+  height: 60px;
   width: auto;
-  margin: 0 6px;
+  margin: 0 10px;
   transition: filter 0.3s ease, transform 0.3s ease;
 }
 
@@ -68,7 +77,7 @@ header {
 .nav-links a {
   text-decoration: none;
   color: #e72b29;
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 500;
   letter-spacing: 1.5px;
   text-transform: uppercase;
@@ -82,6 +91,11 @@ header {
 
 .nav-links a.active {
   color: #ffffff;
+}
+
+.navbar .auth-links {
+  gap: 30px;
+  padding-right: 30px;
 }
 
 /* Pílula do Usuário */
@@ -107,6 +121,7 @@ header {
 .user-badge img {
   width: 32px;
   height: 32px;
+  margin: 0;
   border-radius: 50%;
   object-fit: cover;
   display: block;

@@ -7,8 +7,9 @@
     <title>Dashboard Psicológica - Gotham</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/dashboard.css">
+    <script src="./js/sessao.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
@@ -56,20 +57,32 @@
 
         <main class="conteudo-principal">
             <header class="navbar-superior">
-                <nav class="menu-links">
-                    <a href="universe.html" class="nav-item">UNIVERSE</a>
-                    <a href="history.html" class="nav-item">HISTORY</a>
-                    <a href="quiz.html" class="nav-centro-icone" title="Refazer Quiz">
-                        <img src="./assets/icon/charada.png" alt="Enigma" class="icone-nav-centro">
-                    </a>
-                    <a href="persons.html" class="nav-item">PERSONS</a>
-                    <a href="dashboard.html" class="nav-item ativo">DASHBOARD</a>
-                </nav>
+                <nav class="navbar">
+                    <div class="logo">
+                        <a href="index.html">
+                            <img src="assets/icon/logo.png" alt="Logo Batman" />
+                        </a>
+                    </div>
 
-                <div class="pill-usuario">
-                    <img id="nav-avatar-usuario" src="" alt="" class="avatar-nav">
-                    <span id="nav-nome-usuario" class="nome-nav"></span>
-                </div>
+                    <div class="nav-links">
+                        <ul>
+                            <li><a href="index.html#universe">UNIVERSE</a></li>
+                            <li><a href="index.html#history">HISTORY</a></li>
+                            <li>
+                                <a href="charada.html" class="charada-nav" title="Charada">
+                                    <img src="assets/icon/charada.png" alt="Charada" />
+                                </a>
+                            </li>
+                            <li><a href="index.html#persons">PERSONS</a></li>
+                            <li><a href="dashboard.html" class="active">DASHBOARD</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="nav-links auth-links">
+                        <a href="login.html">LOG-IN</a>
+                        <a href="cadastro.html">LOG-OUT</a>
+                    </div>
+                </nav>
             </header>
             <section class="secao-similar">
                 <div class="cabecalho-secao">

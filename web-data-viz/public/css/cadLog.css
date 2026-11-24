@@ -54,6 +54,29 @@ body {
   fill: #e52421;
 }
 
+/* Logo do topo (volta para a home) */
+.header-topo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  z-index: 1000;
+}
+
+.header-topo img {
+  width: 115px;
+  height: auto;
+  transition: transform 0.3s ease;
+}
+
+.header-topo img:hover {
+  transform: scale(1.05);
+}
+
 h1 {
   font-size: 2rem;
   font-weight: 600;
