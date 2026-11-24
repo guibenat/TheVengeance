@@ -17,7 +17,6 @@ body {
   overflow-x: hidden;
 }
 
-/* ================= HEADER & NAVBAR ================= */
 header {
   background-color: transparent;
   height: 90px;
@@ -99,7 +98,6 @@ header {
   padding-right: 30px;
 }
 
-/* ================= SEÇÃO 1: TELA DE ENTRADA (100VH) ================= */
 .entrada-section {
   position: relative;
   width: 100%;
@@ -131,7 +129,6 @@ header {
   z-index: 2;
 }
 
-/* ================= BLOCO NEWS (DIREITA) ================= */
 .news-container {
   position: absolute;
   right: 0;
@@ -220,7 +217,6 @@ header {
   display: block;
 }
 
-/* ================= SEÇÃO 2: UNMASK THE TRUTH ================= */
 .unmask-section {
   position: relative;
   z-index: 5;
@@ -251,7 +247,6 @@ header {
   filter: drop-shadow(0 0 20px rgba(231, 43, 41, 0.75));
 }
 
-/* ================= BADGE COMPARTILHADA ================= */
 .valores-badge {
   display: inline-block;
   background-color: #4a0707;
@@ -272,7 +267,6 @@ header {
   color: #ffffff;
 }
 
-/* ================= SEÇÃO 3: ALÉM DA MÁSCARA / VALORES ================= */
 .valores-section {
   position: relative;
   z-index: 5;
@@ -378,7 +372,6 @@ header {
   max-width: 560px;
 }
 
-/* ================= SEÇÃO 4: CAVALEIRO DAS TREVAS ================= */
 .cavaleiro-section {
   position: relative;
   width: 100%;
@@ -530,7 +523,6 @@ header {
   padding: 0 20px;
 }
 
-/* ================= SEÇÃO 5: QUEM SOU EU? / SOBRE MIM ================= */
 .sobre-section {
   position: relative;
   width: 100%;
@@ -653,7 +645,6 @@ header {
   gap: 44px;
 }
 
-/* ================= SEÇÃO 6: PERSONS (FAMILY / ENEMYS / BATMAN) ================= */
 .persons-section {
   position: relative;
   width: 100%;
@@ -759,7 +750,6 @@ header {
   transform: translateX(4px);
 }
 
-/* ================= SEÇÃO 7: FAIXA DE FILMES (TRILOGIA) ================= */
 .filmes-section {
   position: relative;
   width: 100%;
@@ -884,7 +874,6 @@ header {
   transform: scale(1.01);
 }
 
-/* ================= SEÇÃO 8: DOSSIÊ INTERATIVO DE PERSONAGENS ================= */
 .personagens-destaque-section {
   position: relative;
   width: 100%;
@@ -1133,7 +1122,6 @@ header {
   letter-spacing: 1px;
 }
 
-/* Seletor Lateral Ancorado nesta Seção */
 .seletor-lateral {
   position: absolute;
   right: 16px;
@@ -1211,7 +1199,6 @@ header {
   transform: translate(-50%, -50%);
 }
 
-/* ================= RESPONSIVIDADE ================= */
 @media (max-width: 1180px) {
   .persons-container {
     gap: 45px;

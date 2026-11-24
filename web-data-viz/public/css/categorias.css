@@ -1,0 +1,275 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Roboto:wght@300;400&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Oswald', sans-serif;
+  background-color: #000000;
+  color: #ffffff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ================= NAVBAR ================= */
+header {
+  background-color: transparent;
+  height: 90px;
+  width: 100%;
+  position: relative;
+  z-index: 1000;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  padding: 0 36px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  width: 110px;
+  height: auto;
+  transition: transform 0.3s ease;
+}
+
+.logo img:hover {
+  transform: scale(1.05);
+}
+
+.nav-links ul {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  list-style: none;
+}
+
+.nav-links img {
+  height: 56px;
+  width: auto;
+  margin: 0 6px;
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.nav-links .charada-nav:hover img {
+  filter: drop-shadow(0 0 8px rgba(231, 43, 41, 0.85));
+  transform: scale(1.08);
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #e72b29;
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #ff3b39;
+  text-shadow: 0 0 8px rgba(209, 29, 29, 0.75);
+}
+
+.nav-links a.active {
+  color: #ffffff;
+}
+
+/* Pílula do Usuário */
+.user-badge {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 195px;
+  height: 42px;
+  padding: 4px 28px 4px 6px;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background-color: #070707;
+  text-decoration: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.user-badge:hover {
+  border-color: #e72b29;
+  box-shadow: 0 0 12px rgba(231, 43, 41, 0.35);
+}
+
+.user-badge img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.user-badge span {
+  flex: 1;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ================= CABEÇALHO DA TELA ================= */
+.categoria-main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 36px 4.5% 90px;
+}
+
+.categoria-header {
+  margin-bottom: 42px;
+}
+
+.categoria-titulo {
+  position: relative;
+  font-size: 58px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+}
+
+.categoria-titulo::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 115px;
+  height: 1.5px;
+  background-color: rgba(255, 255, 255, 0.85);
+}
+
+.categoria-subtitulo {
+  border-left: 3px solid #e72b29;
+  padding-left: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ================= GRADE PADRONIZADA (6 CARDS) ================= */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+.char-card {
+  display: flex;
+  align-items: stretch;
+  height: 245px;
+  background-color: #050505;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.char-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(231, 43, 41, 0.75);
+  box-shadow: 0 8px 24px rgba(231, 43, 41, 0.22);
+}
+
+.char-img-box {
+  flex: 0 0 148px;
+  height: 100%;
+  overflow: hidden;
+  background-color: #111111;
+}
+
+.char-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.char-info {
+  flex: 1;
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-width: 0;
+}
+
+.char-alias {
+  font-size: 12px;
+  font-weight: 400;
+  color: #777777;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  line-height: 1.1;
+  margin-bottom: 2px;
+}
+
+.char-nome {
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  line-height: 1.15;
+  margin-bottom: 2px;
+}
+
+.char-papel {
+  font-size: 11.5px;
+  font-weight: 400;
+  color: #777777;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+
+.char-desc {
+  font-family: 'Roboto', sans-serif;
+  font-size: 12.5px;
+  font-weight: 300;
+  line-height: 1.45;
+  color: #d8d8d8;
+}
+
+/* ================= RESPONSIVIDADE ================= */
+@media (max-width: 1180px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 820px) {
+  .navbar {
+    padding: 0 18px;
+  }
+
+  .nav-links ul {
+    gap: 20px;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+}

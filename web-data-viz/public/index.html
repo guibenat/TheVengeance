@@ -42,7 +42,6 @@
     </header>
 
     <main>
-      <!-- Seção 1: Entrada em Tela Cheia (100vh) -->
       <section class="entrada-section">
         <img
           class="bg-hero"
@@ -52,7 +51,6 @@
 
         <div class="hero-gradient"></div>
 
-        <!-- Bloco News à direita -->
         <div class="news-container">
           <div class="news-controls">
             <span id="news-counter" class="news-number">01</span>
@@ -93,7 +91,6 @@
         </div>
       </section>
 
-      <!-- Seção 2: Unmask The Truth (Link para a Charada) -->
       <section class="unmask-section">
         <a
           href="charada.html"
@@ -104,10 +101,8 @@
         </a>
       </section>
 
-      <!-- Seção 3: Além da Máscara / Valores -->
       <section class="valores-section" id="valores">
         <div class="valores-container">
-          <!-- Coluna Esquerda: Card com Ilustração -->
           <div class="valores-imagem">
             <img
               src="assets/imgs/bruceWayne.png"
@@ -115,7 +110,6 @@
             />
           </div>
 
-          <!-- Coluna Direita: Textos e Pilares -->
           <div class="valores-conteudo">
             <div class="valores-badge">
               <span class="badge-red">POR QUE ME IDENTIFICO? / </span>
@@ -173,10 +167,8 @@
         </div>
       </section>
 
-      <!-- Seção 4: Cavaleiro das Trevas / Quem é o Batman? -->
       <section class="cavaleiro-section" id="cavaleiro">
         <div class="cavaleiro-container">
-          <!-- Coluna Esquerda: História e Criadores -->
           <div class="cavaleiro-conteudo">
             <div class="valores-badge">
               <span class="badge-red">POR QUE ME IDENTIFICO? / </span>
@@ -219,7 +211,6 @@
             </div>
           </div>
 
-          <!-- Coluna Direita: Arte Vermelha do Batman -->
           <div class="cavaleiro-arte">
             <img
               src="assets/imgs/cavaleiroTrevas.png"
@@ -233,10 +224,8 @@
         </p>
       </section>
 
-      <!-- Seção 5: Quem Sou Eu? / Sobre Mim -->
       <section class="sobre-section" id="sobre">
         <div class="sobre-container">
-          <!-- Coluna Esquerda: Mosaico de 6 Fotos -->
           <div class="sobre-galeria">
             <div class="sobre-foto foto-principal">
               <img src="assets/imgs/sobrePrincipal.png" alt="Foto principal" />
@@ -269,7 +258,6 @@
             </div>
           </div>
 
-          <!-- Coluna Direita: Sobre Mim -->
           <div class="sobre-conteudo">
             <div class="valores-badge">
               <span class="badge-red">POR QUE ME IDENTIFICO? / </span>
@@ -328,17 +316,15 @@
         </div>
       </section>
 
-      <!-- Seção 6: Categorias / Persons (Family, Enemys, Batman) -->
       <section class="persons-section" id="persons">
         <div class="persons-container">
-          <!-- Card 1: Family -->
           <article class="person-card">
             <div class="person-imagem">
               <img src="assets/imgs/card-family.png" alt="Bat-Family" />
             </div>
             <h3 class="person-titulo">FAMILY</h3>
             <a
-              href="#personagens-detalhes"
+              href="family.html"
               class="btn-saiba-mais"
               data-select-char="family"
             >
@@ -347,14 +333,13 @@
             </a>
           </article>
 
-          <!-- Card 2: Enemys -->
           <article class="person-card">
             <div class="person-imagem">
               <img src="assets/imgs/card-enemys.png" alt="Vilões de Gotham" />
             </div>
             <h3 class="person-titulo">ENEMYS</h3>
             <a
-              href="#personagens-detalhes"
+              href="villains.html"
               class="btn-saiba-mais"
               data-select-char="joker"
             >
@@ -363,14 +348,13 @@
             </a>
           </article>
 
-          <!-- Card 3: Batman -->
           <article class="person-card">
             <div class="person-imagem">
               <img src="assets/imgs/card-batman.png" alt="The Batman" />
             </div>
             <h3 class="person-titulo">BATMAN</h3>
             <a
-              href="#personagens-detalhes"
+              href="batman.html"
               class="btn-saiba-mais"
               data-select-char="batman"
             >
@@ -381,10 +365,8 @@
         </div>
       </section>
 
-      <!-- Seção 7: Faixa de Filmes (Trilogia Cavaleiro das Trevas) -->
       <section class="filmes-section" id="universe">
         <div class="filmes-faixa">
-          <!-- Filme 1: Batman Begins -->
           <article class="filme-card">
             <div class="filme-poster">
               <img
@@ -403,7 +385,6 @@
             </div>
           </article>
 
-          <!-- Filme 2: The Dark Knight -->
           <article class="filme-card">
             <div class="filme-poster">
               <img
@@ -422,7 +403,6 @@
             </div>
           </article>
 
-          <!-- Filme 3: The Dark Knight Rises -->
           <article class="filme-card">
             <div class="filme-poster">
               <img
@@ -445,10 +425,8 @@
         </div>
       </section>
 
-      <!-- Seção 8: Dossiê Interativo de Personagens -->
       <section class="personagens-destaque-section" id="personagens-detalhes">
         <div class="personagem-wrapper" id="personagem-wrapper">
-          <!-- Coluna Esquerda: Logo + Dossiê + Principais Aparições -->
           <div class="personagem-esquerda">
             <div class="personagem-logo-box">
               <img
@@ -458,7 +436,6 @@
               />
             </div>
 
-            <!-- Card Principal de Características -->
             <div class="dossie-card">
               <div class="dossie-item">
                 <span class="dossie-icone">&lt;?&gt;</span>
@@ -513,16 +490,13 @@
               </div>
             </div>
 
-            <!-- Principais Aparições -->
             <div class="aparicoes-bloco">
               <span class="aparicoes-titulo">PRINCIPAIS APARIÇÕES</span>
               <div class="aparicoes-grid" id="aparicoes-grid">
-                <!-- Preenchido dinamicamente pelo js/script.js -->
               </div>
             </div>
           </div>
 
-          <!-- Coluna Direita: Card Grande com Foto do Personagem -->
           <div class="personagem-direita">
             <div class="poster-card">
               <h2 id="poster-titulo" class="poster-titulo">JOKER</h2>
@@ -536,7 +510,6 @@
           </div>
         </div>
 
-        <!-- Seletor Lateral Clicável desta Seção -->
         <aside class="seletor-lateral" aria-label="Selecionar personagem">
           <button type="button" class="seletor-item" data-char="batman">
             <span class="seletor-nome">BATMAN</span>
