@@ -43,11 +43,6 @@ header {
 .logo img {
   width: 115px;
   height: auto;
-  transition: transform 0.3s ease;
-}
-
-.logo img:hover {
-  transform: scale(1.05);
 }
 
 .nav-links {
@@ -66,12 +61,6 @@ header {
   height: 60px;
   width: auto;
   margin: 0 10px;
-  transition: filter 0.3s ease, transform 0.3s ease;
-}
-
-.nav-links .charada-nav:hover img {
-  filter: drop-shadow(0 0 8px rgba(231, 43, 41, 0.85));
-  transform: scale(1.08);
 }
 
 .nav-links a {
@@ -81,12 +70,6 @@ header {
   font-weight: 500;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  transition: color 0.3s ease, text-shadow 0.3s ease;
-}
-
-.nav-links a:hover {
-  color: #ff3b39;
-  text-shadow: 0 0 8px rgba(209, 29, 29, 0.75);
 }
 
 .navbar .auth-links {
@@ -106,12 +89,6 @@ header {
   border: 1px solid rgba(255, 255, 255, 0.35);
   background-color: #070707;
   text-decoration: none;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.user-badge:hover {
-  border-color: #e72b29;
-  box-shadow: 0 0 12px rgba(231, 43, 41, 0.35);
 }
 
 .user-badge img {
@@ -237,7 +214,6 @@ header {
   transition: color 0.25s ease;
 }
 
-.btn-editar-desc:hover,
 .btn-editar-desc.salvando {
   color: #e72b29;
 }
@@ -343,7 +319,6 @@ header {
   transition: color 0.25s ease;
 }
 
-.btn-trocar:hover,
 .btn-trocar.salvando {
   color: #e72b29;
 }
@@ -365,7 +340,7 @@ header {
   padding: 0;
   overflow: hidden;
   cursor: pointer;
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .icon-btn img {
@@ -373,11 +348,6 @@ header {
   height: 100%;
   object-fit: cover;
   display: block;
-}
-
-.icon-btn:hover {
-  transform: scale(1.06);
-  border-color: rgba(255, 255, 255, 0.65);
 }
 
 .icon-btn.active {
@@ -407,12 +377,6 @@ header {
   letter-spacing: 1px;
   text-transform: uppercase;
   cursor: pointer;
-  transition: background-color 0.25s ease, transform 0.2s ease;
-}
-
-.btn-exit:hover {
-  background-color: #9e0b0b;
-  transform: translateY(-2px);
 }
 
 /* ================= RESPONSIVIDADE ================= */

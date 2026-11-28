@@ -47,11 +47,6 @@ header {
 .logo img {
   width: 115px;
   height: auto;
-  transition: transform 0.3s ease;
-}
-
-.logo img:hover {
-  transform: scale(1.05);
 }
 
 .nav-links {
@@ -70,12 +65,6 @@ header {
   height: 60px;
   width: auto;
   margin: 0 10px;
-  transition: filter 0.3s ease, transform 0.3s ease;
-}
-
-.nav-links .charada-nav:hover img {
-  filter: drop-shadow(0 0 8px rgba(231, 43, 41, 0.85));
-  transform: scale(1.08);
 }
 
 .nav-links a {
@@ -85,12 +74,6 @@ header {
   font-weight: 500;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  transition: text-shadow 0.3s ease, color 0.3s ease;
-}
-
-.nav-links a:hover {
-  color: #ff3b39;
-  text-shadow: 0 0 8px rgba(209, 29, 29, 0.75);
 }
 
 .navbar .auth-links {
@@ -110,12 +93,6 @@ header {
   border: 1px solid rgba(255, 255, 255, 0.35);
   background-color: #070707;
   text-decoration: none;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.user-badge:hover {
-  border-color: #e72b29;
-  box-shadow: 0 0 12px rgba(231, 43, 41, 0.35);
 }
 
 .user-badge img {
@@ -240,13 +217,6 @@ header {
   background-color: #141414;
   border: 1px solid rgba(255, 255, 255, 0.12);
   cursor: pointer;
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.news-card:hover {
-  transform: translateY(-4px);
-  border-color: #e72b29;
-  box-shadow: 0 6px 20px rgba(231, 43, 41, 0.35);
 }
 
 .news-card img {
@@ -271,7 +241,6 @@ header {
   display: inline-block;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.35s ease, filter 0.35s ease;
 }
 
 .unmask-link img {
@@ -279,11 +248,6 @@ header {
   width: 100%;
   height: auto;
   display: block;
-}
-
-.unmask-link:hover {
-  transform: scale(1.04);
-  filter: drop-shadow(0 0 20px rgba(231, 43, 41, 0.75));
 }
 
 .valores-badge {
@@ -499,12 +463,6 @@ header {
   border-radius: 10px;
   display: block;
   background-color: #141414;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.criador-card:hover img {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 18px rgba(231, 43, 41, 0.3);
 }
 
 .criador-card span {
@@ -591,12 +549,6 @@ header {
   border: 1px solid rgba(255, 255, 255, 0.25);
   overflow: hidden;
   background-color: #0c0c0c;
-  transition: transform 0.35s ease, border-color 0.35s ease;
-}
-
-.sobre-foto:hover {
-  transform: translateY(-3px);
-  border-color: rgba(231, 43, 41, 0.65);
 }
 
 .sobre-foto::after {
@@ -712,13 +664,6 @@ header {
   overflow: hidden;
   background-color: #0a0a0a;
   margin-bottom: 14px;
-  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
-}
-
-.person-card:hover .person-imagem {
-  transform: translateY(-6px);
-  border-color: rgba(231, 43, 41, 0.7);
-  box-shadow: 0 12px 30px rgba(231, 43, 41, 0.25);
 }
 
 .person-imagem::after {
@@ -769,22 +714,11 @@ header {
   font-weight: 400;
   letter-spacing: 0.8px;
   text-transform: uppercase;
-  transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.25s ease;
 }
 
 .btn-saiba-mais .seta {
   font-size: 14px;
   line-height: 1;
-  transition: transform 0.25s ease;
-}
-
-.btn-saiba-mais:hover {
-  background-color: #4a0707;
-  border-color: #e72b29;
-}
-
-.btn-saiba-mais:hover .seta {
-  transform: translateX(4px);
 }
 
 .filmes-section {
@@ -809,13 +743,6 @@ header {
   border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 10px;
   overflow: hidden;
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.filme-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(231, 43, 41, 0.65);
-  box-shadow: 0 8px 24px rgba(231, 43, 41, 0.22);
 }
 
 .filme-poster {
@@ -903,12 +830,6 @@ header {
   font-weight: 400;
   letter-spacing: 0.8px;
   text-transform: uppercase;
-  transition: background-color 0.25s ease, transform 0.2s ease;
-}
-
-.btn-filme-saiba:hover {
-  background-color: #ff3533;
-  transform: scale(1.01);
 }
 
 .personagens-destaque-section {
@@ -1022,22 +943,10 @@ header {
   text-decoration: none;
   font-family: 'Roboto', sans-serif;
   font-size: 11.5px;
-  transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 
 .btn-quiz .seta {
   font-size: 15px;
-  transition: transform 0.25s ease;
-}
-
-.btn-quiz:hover {
-  border-color: #e72b29;
-  background-color: #2b0606;
-  color: #ffffff;
-}
-
-.btn-quiz:hover .seta {
-  transform: translateX(4px);
 }
 
 .aparicoes-bloco {
@@ -1074,12 +983,6 @@ header {
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background-color: #111111;
-  transition: transform 0.3s ease, border-color 0.3s ease;
-}
-
-.aparicao-card:hover img {
-  transform: translateY(-3px);
-  border-color: #e72b29;
 }
 
 .aparicao-card span {
@@ -1188,7 +1091,6 @@ header {
   transition: color 0.25s ease;
 }
 
-.seletor-item:hover,
 .seletor-item.active {
   color: #ffffff;
 }
@@ -1212,12 +1114,7 @@ header {
   border-radius: 50%;
   border: 1.5px solid rgba(255, 255, 255, 0.7);
   display: inline-block;
-  transition: border-color 0.25s ease, transform 0.25s ease;
-}
-
-.seletor-item:hover .seletor-bolinha {
-  border-color: #ffffff;
-  transform: scale(1.15);
+  transition: border-color 0.25s ease;
 }
 
 .seletor-item.active .seletor-bolinha {
@@ -1268,11 +1165,6 @@ header {
   width: 82px;
   height: auto;
   display: block;
-  transition: transform 0.3s ease;
-}
-
-.footer-logo:hover img {
-  transform: scale(1.05);
 }
 
 .footer-redes {
@@ -1291,11 +1183,6 @@ header {
   font-size: 13px;
   font-weight: 400;
   letter-spacing: 0.4px;
-  transition: color 0.25s ease;
-}
-
-.footer-rede-item:hover {
-  color: #e72b29;
 }
 
 .footer-rede-item img {
@@ -1304,11 +1191,6 @@ header {
   object-fit: contain;
   display: block;
   flex-shrink: 0;
-  transition: transform 0.25s ease;
-}
-
-.footer-rede-item:hover img {
-  transform: scale(1.1);
 }
 
 .footer-contatos-diretos {
@@ -1336,16 +1218,11 @@ header {
   font-size: 13px;
   font-weight: 400;
   letter-spacing: 0.4px;
-  transition: color 0.25s ease;
 }
 
 .contato-bloco a.email-sublinhado {
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-
-.contato-bloco a:hover {
-  color: #e72b29;
 }
 
 .footer-colunas-direita {
@@ -1376,11 +1253,6 @@ header {
   font-size: 13px;
   font-weight: 400;
   letter-spacing: 0.4px;
-  transition: color 0.25s ease;
-}
-
-.footer-coluna a:hover {
-  color: #e72b29;
 }
 
 .footer-copyright {

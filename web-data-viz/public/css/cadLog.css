@@ -70,11 +70,6 @@ body {
 .header-topo img {
   width: 115px;
   height: auto;
-  transition: transform 0.3s ease;
-}
-
-.header-topo img:hover {
-  transform: scale(1.05);
 }
 
 h1 {
@@ -164,10 +159,6 @@ h1 {
   text-decoration: none;
 }
 
-.checkbox-group a:hover {
-  text-decoration: underline;
-}
-
 .botao {
   padding: 13px;
   background-color: #e52421;
@@ -177,12 +168,7 @@ h1 {
   font-size: 1.05rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.3s;
   margin-top: 4px;
-}
-
-.botao:hover {
-  background-color: #c41e1b;
 }
 
 .loading-div {

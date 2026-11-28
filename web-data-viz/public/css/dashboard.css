@@ -327,11 +327,6 @@ img[src=""] {
 .navbar-superior .logo img {
     width: 115px;
     height: auto;
-    transition: transform 0.3s ease;
-}
-
-.navbar-superior .logo img:hover {
-    transform: scale(1.05);
 }
 
 .navbar-superior .nav-links {
@@ -350,12 +345,6 @@ img[src=""] {
     height: 60px;
     width: auto;
     margin: 0 10px;
-    transition: filter 0.3s ease, transform 0.3s ease;
-}
-
-.navbar-superior .nav-links .charada-nav:hover img {
-    filter: drop-shadow(0 0 8px rgba(231, 43, 41, 0.85));
-    transform: scale(1.08);
 }
 
 .navbar-superior .nav-links a {
@@ -365,12 +354,6 @@ img[src=""] {
     font-weight: 500;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    transition: color 0.3s ease, text-shadow 0.3s ease;
-}
-
-.navbar-superior .nav-links a:hover {
-    color: #ff3b39;
-    text-shadow: 0 0 8px rgba(209, 29, 29, 0.75);
 }
 
 .navbar-superior .nav-links a.active {
@@ -394,12 +377,6 @@ img[src=""] {
     border: 1px solid rgba(255, 255, 255, 0.35);
     background-color: #070707;
     text-decoration: none;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.user-badge:hover {
-    border-color: #e72b29;
-    box-shadow: 0 0 12px rgba(231, 43, 41, 0.35);
 }
 
 .user-badge img {
