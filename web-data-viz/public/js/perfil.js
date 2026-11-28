@@ -1,6 +1,7 @@
 const AVATAR_PADRAO = 'assets/personagens/resultRiddler.png';
 let avatarSelecionado = AVATAR_PADRAO;
 
+// Verificação de erros
 function mostrarFeedback(texto, erro = false) {
   const feedbackEl = document.getElementById('perfil-feedback');
   if (!feedbackEl) return;
@@ -13,6 +14,7 @@ function mostrarFeedback(texto, erro = false) {
   }, 3500);
 }
 
+// Atualiza imagem do avatar em tempo real, buscando pela nova url comparando se é igual a atual ou não
 function atualizarImagensAvatar(novaUrl) {
   avatarSelecionado = novaUrl;
 
@@ -27,6 +29,9 @@ function atualizarImagensAvatar(novaUrl) {
   });
 }
 
+// função assincrona que atualizara os dados guardados no localstorage par ao banco, 
+// usaremos a requisição PUT para atualizar dados
+// const payload é transformado em JSON para trafegar pela rede
 async function enviarDadosParaBanco(novaSenha = null) {
   const idUsuario = sessionStorage.ID_USUARIO;
 
@@ -80,12 +85,25 @@ async function enviarDadosParaBanco(novaSenha = null) {
 }
 
 function carregarPerfil() {
-  const nome = sessionStorage.NOME_USUARIO || 'BENATTE';
-  const email = sessionStorage.EMAIL_USUARIO || 'Benasdev@gmail.com';
+  const idUsuario = sessionStorage.ID_USUARIO;
+
+  if (!idUsuario) {
+    window.location.href = 'login.html';
+    return;
+  }
+
+  const nome = sessionStorage.NOME_USUARIO;
+  const email = sessionStorage.EMAIL_USUARIO;
   const descricao =
-    sessionStorage.DESCRICAO_USUARIO ||
-    document.getElementById('perfil-descricao').value;
-  const imagemPerfil = sessionStorage.IMAGEM_PERFIL || AVATAR_PADRAO;
+    sessionStorage.DESCRICAO_USUARIO &&
+    sessionStorage.DESCRICAO_USUARIO !== 'null'
+      ? sessionStorage.DESCRICAO_USUARIO
+      : 'Sem descrição.';
+  const imagemPerfil =
+    sessionStorage.IMAGEM_PERFIL &&
+    sessionStorage.IMAGEM_PERFIL !== 'null'
+      ? sessionStorage.IMAGEM_PERFIL
+      : AVATAR_PADRAO;
 
   document.getElementById('perfil-nome').value = nome;
   const navNomeHeader = document.getElementById('nav-usuario-nome');
