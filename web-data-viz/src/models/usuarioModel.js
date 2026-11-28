@@ -17,10 +17,6 @@ function cadastrar(nome, email, senha) {
     return database.executar(instrucaoSql);
 }
 
-module.exports = {
-    autenticar,
-    cadastrar
-};
 function atualizar(idUsuario, nome, email, descricao, imagemUrlPerfil, senha) {
     var nomeFormatado = nome.replace(/'/g, "''");
     var emailFormatado = email.replace(/'/g, "''");
@@ -40,3 +36,9 @@ function atualizar(idUsuario, nome, email, descricao, imagemUrlPerfil, senha) {
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);
 }
+
+module.exports = {
+    autenticar,
+    cadastrar,
+    atualizar
+};

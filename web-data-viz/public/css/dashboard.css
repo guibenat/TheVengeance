@@ -27,20 +27,13 @@ img[src=""] {
 .sidebar-perfil {
     width: 335px;
     flex-shrink: 0;
-    background: linear-gradient(180deg, #420000 0%, #240000 52%, #3d0000 100%);
-    border-radius: 0 24px 24px 0;
-    padding: 22px 20px;
+    padding: 22px 5px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 18px;
 }
 
-.logo-morcego {
-    width: 64px;
-    height: auto;
-    display: block;
-}
 
 .perfil-match {
     display: flex;
@@ -80,13 +73,15 @@ img[src=""] {
     font-weight: 500;
     padding: 4px 14px;
     border-radius: 6px;
+    border: 1px solid #262626;
 }
 
 /* Card de Características na Sidebar */
 .card-sidebar-stats {
-    background-color: rgba(115, 0, 0, 0.45);
+    background-color: #000000;
     border-radius: 14px;
     padding: 16px 18px;
+    border: 1px solid #262626;
 }
 
 .titulo-secao-sidebar {
@@ -204,8 +199,9 @@ img[src=""] {
 }
 
 .card-sidebar-sub {
-    background-color: rgba(115, 0, 0, 0.45);
+    background-color: #000000;
     border-radius: 14px;
+    border: 1px solid #262626;
     padding: 12px 10px;
     min-height: 155px;
     display: flex;
@@ -649,7 +645,6 @@ img[src=""] {
 
     .sidebar-perfil {
         width: 100%;
-        border-radius: 0 0 24px 24px;
     }
 
     .similar-topo-grid {

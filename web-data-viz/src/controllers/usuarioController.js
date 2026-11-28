@@ -64,10 +64,6 @@ function cadastrar(req, res) {
     }
 }
 
-module.exports = {
-    autenticar,
-    cadastrar
-}
 function atualizar(req, res) {
     var idUsuario = req.params.idUsuario;
     var nome = req.body.nome;
@@ -93,4 +89,10 @@ function atualizar(req, res) {
                 res.status(500).json(erro.sqlMessage);
             });
     }
+}
+
+module.exports = {
+    autenticar,
+    cadastrar,
+    atualizar
 }
