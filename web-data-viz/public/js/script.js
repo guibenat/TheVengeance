@@ -1,3 +1,4 @@
+// Listas com insformações dos personagens para mostrar no carrossel
 const PERSONAGENS = {
   batman: {
     titulo: 'BATMAN',
@@ -211,39 +212,8 @@ const PERSONAGENS = {
   },
 };
 
+// começa o evento quando carregar o html, função do carrossel
 document.addEventListener('DOMContentLoaded', () => {
-  const track = document.getElementById('news-track');
-  const bars = document.querySelectorAll('.news-bars .bar');
-  const counter = document.getElementById('news-counter');
-  const cards = document.querySelectorAll('.news-card');
-
-  if (track && counter && bars.length > 0) {
-    function updateNewsCarousel(index) {
-      counter.textContent = String(index + 1).padStart(2, '0');
-
-      bars.forEach((bar, i) => {
-        bar.classList.toggle('active', i === index);
-      });
-
-      const cardWidth = 259; 
-      track.style.transform = `translateX(-${index * (cardWidth * 0.45)}px)`;
-    }
-
-    bars.forEach((bar) => {
-      bar.addEventListener('click', () => {
-        const index = Number(bar.getAttribute('data-index'));
-        updateNewsCarousel(index);
-      });
-    });
-
-    cards.forEach((card, index) => {
-      card.addEventListener('click', () => {
-        if (index < bars.length) {
-          updateNewsCarousel(index);
-        }
-      });
-    });
-  }
 
   const wrapper = document.getElementById('personagem-wrapper');
   const botoes = document.querySelectorAll('.seletor-item');

@@ -84,6 +84,7 @@ async function enviarDadosParaBanco(novaSenha = null) {
   }
 }
 
+// função que carrega o perfil, se o usuario não estiver logado, será redirecionado para a tela de login
 function carregarPerfil() {
   const idUsuario = sessionStorage.ID_USUARIO;
 
@@ -114,7 +115,10 @@ function carregarPerfil() {
   atualizarImagensAvatar(imagemPerfil);
 }
 
+
+// Começa após o carregamento do html
 document.addEventListener('DOMContentLoaded', () => {
+  // Função de atualizar Nome
   const btnTrocarNome = document.getElementById('btn-trocar-nome');
   const inputNome = document.getElementById('perfil-nome');
 
@@ -144,7 +148,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
   });
-
+  
+  // Função de atualizar Descrição
   const btnEditarDesc = document.getElementById('btn-editar-descricao');
   const txtDescricao = document.getElementById('perfil-descricao');
 
@@ -170,6 +175,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // Função de atualizar Email
   const btnTrocarEmail = document.getElementById('btn-trocar-email');
   const inputEmail = document.getElementById('perfil-email');
 
@@ -200,6 +206,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // Função de trocar senha
   const btnTrocarSenha = document.getElementById('btn-trocar-senha');
   const inputSenha = document.getElementById('perfil-senha');
 
@@ -234,6 +241,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // Função de atualizar imagem
   document.querySelectorAll('.icon-btn').forEach((botao) => {
     botao.addEventListener('click', async () => {
       const novaImagem = botao.dataset.img;
@@ -246,6 +254,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // sai da conta e é redirecionado para o login
   document.getElementById('btn-exit').addEventListener('click', () => {
     sessionStorage.clear();
     window.location.href = 'login.html';
