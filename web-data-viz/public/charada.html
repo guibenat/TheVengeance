@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>The Vengeance - Arkham Terminal</title>
+
+    <script src="./js/sessao.js"></script>
+    <link rel="stylesheet" href="./css/charada.css" />
+  </head>
+
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="logo">
+          <a href="index.html">
+            <img src="assets/icon/logo.png" alt="Logo Batman" />
+          </a>
+        </div>
+
+        <div class="nav-links">
+          <ul>
+            <li><a href="index.html#universe">UNIVERSE</a></li>
+            <li><a href="index.html#history">HISTORY</a></li>
+            <li>
+              <a href="charada.html" class="charada-nav" title="Charada">
+                <img src="assets/icon/charada.png" alt="Charada" />
+              </a>
+            </li>
+            <li><a href="quiz.html">QUIZ</a></li>
+            <li><a href="dashboard.html">DASHBOARD</a></li>
+          </ul>
+        </div>
+
+        <a href="perfil.html" class="user-badge">
+          <img
+            id="nav-usuario-avatar"
+            src="assets/icon/avatar-charada.png"
+            alt="Avatar"
+          />
+          <span id="nav-usuario-nome">BENATTE</span>
+        </a>
+      </nav>
+    </header>
+
+    <main class="terminal-main">
+      <div class="terminal-grid">
+        <section class="terminal-box" id="terminal-box">
+          <div class="terminal-output" id="terminal-output">
+            <p>Arkham terminal [versão 10.0.26200.9711]</p>
+            <p>(c) Arkham Corporation. Todos os direitos reservados</p>
+            <br />
+            <p>
+              C:\Investigador\benasdev&gt; [ROOT@GOTHAM] INICIANDO PROTOCOLO DE
+              ENIGMAS... OK.
+            </p>
+            <p>[COFRE] 05 IDENTIDADES OCULTAS DETECTADAS NO REPOSITÓRIO.</p>
+            <p>
+              &gt; VOCÊ REALMENTE ACHA QUE CONHECE AS SOMBRAS DESTA CIDADE?
+            </p>
+            <p>
+              &gt; PROVE SUA INTELIGÊNCIA OU DIGITE &quot;EXIT&quot; PARA FUGIR.
+            </p>
+            <p>
+              &gt; DECIFRE OS ENIGMAS ABAIXO E INSIRA O CÓDIGO DE ACESSO.
+            </p>
+          </div>
+
+          <div class="terminal-input-linha">
+            <label
+              for="terminal-input"
+              class="terminal-prompt"
+              id="terminal-prompt"
+            >
+              C:\Investigador\benasdev/charada01&gt;
+            </label>
+            <input
+              type="text"
+              id="terminal-input"
+              autocomplete="off"
+              spellcheck="false"
+              autofocus
+            />
+          </div>
+        </section>
+
+        <aside class="enigma-box">
+          <p id="enigma-texto">
+            &lt;charada01&gt; Não tenho asas, mas domino os céus de concreto.
+            Não sou fantasma, mas nasci da sombra de um beco após o som de dois
+            disparos. O que eu sou?
+          </p>
+        </aside>
+      </div>
+    </main>
+
+    <script src="./js/charada.js"></script>
+  </body>
+</html>
