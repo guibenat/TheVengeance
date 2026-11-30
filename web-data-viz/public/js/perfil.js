@@ -61,6 +61,7 @@ async function enviarDadosParaBanco(novaSenha = null) {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
+        Authorization: `Bearer ${sessionStorage.TOKEN}`,
       },
       body: JSON.stringify(payload),
     });
