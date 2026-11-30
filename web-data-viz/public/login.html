@@ -166,9 +166,13 @@
       }).then(function (resposta) {
         if (resposta.ok) {
           resposta.json().then(json => {
-            sessionStorage.EMAIL_USUARIO = json.email;
+            sessionStorage.ID_USUARIO = json.idUsuario;
             sessionStorage.NOME_USUARIO = json.nome;
-            sessionStorage.ID_USUARIO = json.id;
+            sessionStorage.EMAIL_USUARIO = json.email;
+            sessionStorage.DESCRICAO_USUARIO = json.descricao;
+            sessionStorage.IMAGEM_PERFIL = json.imagemUrlPerfil;
+            sessionStorage.TOKEN = json.token;
+
 
             cardErro.style.display = "block";
             cardErro.style.backgroundColor = "#28a745";
