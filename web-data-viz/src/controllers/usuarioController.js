@@ -1,70 +1,78 @@
+var bcrypt = require("bcryptjs");
+var jwt = require("jsonwebtoken");
 var usuarioModel = require("../models/usuarioModel");
 
-function autenticar(req, res) {
-    var email = req.body.emailServer;
-    var senha = req.body.senhaServer;
+async function cadastrar(req, res) {
+    var nome = req.body.nome;
+    var email = req.body.email;
+    var senha = req.body.senha;
 
-    if (email == undefined) {
-        res.status(400).send("Seu email está undefined!");
-    } else if (senha == undefined) {
-        res.status(400).send("Sua senha está indefinida!");
-    } else {
-        usuarioModel.autenticar(email, senha)
-            .then(function (resultadoAutenticar) {
-                if (resultadoAutenticar.length == 1) {
-                    res.json({
-                        id: resultadoAutenticar[0].id,
-                        email: resultadoAutenticar[0].email,
-                        nome: resultadoAutenticar[0].nome
-                    });
-                } else if (resultadoAutenticar.length == 0) {
-                    res.status(403).send("Email e/ou senha inválido(s)");
-                } else {
-                    res.status(403).send("Mais de um usuário com o mesmo login e senha!");
-                }
-            })
-            .catch(function (erro) {
-                console.log("Erro no login: ", erro.sqlMessage);
-                res.status(500).json(erro.sqlMessage);
-            });
+    if (!nome) {
+        return res.status(400).send("Seu nome está undefined!");
+    }
+    if (!email) {
+        return res.status(400).send("Seu email está undefined!");
+    }
+    if (!senha) {
+        return res.status(400).send("Sua senha está undefined!");
+    }
+
+    try {
+        var senhaHash = await bcrypt.hash(senha, 10);
+        var resultado = await usuarioModel.cadastrar(nome, email, senhaHash);
+        res.json(resultado);
+    } catch (erro) {
+        console.log(erro);
+        res.status(500).json(erro.sqlMessage || erro.message);
     }
 }
 
-function cadastrar(req, res) {
-    // Crie uma variável que vá recuperar os valores do arquivo cadastro.html
-    var nome = req.body.nomeServer;
-    var email = req.body.emailServer;
-    var senha = req.body.senhaServer;
+async function autenticar(req, res) {
+    var email = req.body.email;
+    var senha = req.body.senha;
 
-    // Faça as validações dos valores
-    if (nome == undefined) {
-        res.status(400).send("Seu nome está undefined!");
-    } else if (email == undefined) {
-        res.status(400).send("Seu email está undefined!");
-    } else if (senha == undefined) {
-        res.status(400).send("Sua senha está undefined!");
-    } else {
+    if (!email) {
+        return res.status(400).send("Seu email está undefined!");
+    }
+    if (!senha) {
+        return res.status(400).send("Sua senha está undefined!");
+    }
 
-        // Passe os valores como parâmetro e vá para o arquivo usuarioModel.js
-        usuarioModel.cadastrar(nome, email, senha)
-            .then(
-                function (resultado) {
-                    res.json(resultado);
-                }
-            ).catch(
-                function (erro) {
-                    console.log(erro);
-                    console.log(
-                        "\nHouve um erro ao realizar o cadastro! Erro: ",
-                        erro.sqlMessage
-                    );
-                    res.status(500).json(erro.sqlMessage);
-                }
-            );
+    try {
+        var resultado = await usuarioModel.autenticar(email);
+
+        if (resultado.length === 0) {
+            return res.status(403).send("Email e/ou senha inválido(s)");
+        }
+
+        var usuario = resultado[0];
+        var senhaValida = await bcrypt.compare(senha, usuario.senha);
+
+        if (!senhaValida) {
+            return res.status(403).send("Email e/ou senha inválido(s)");
+        }
+
+        var token = jwt.sign(
+            { idUsuario: usuario.idUsuario, email: usuario.email },
+            process.env.JWT_SECRET,
+            { expiresIn: "2h" }
+        );
+
+        res.json({
+            idUsuario: usuario.idUsuario,
+            nome: usuario.nome,
+            email: usuario.email,
+            descricao: usuario.descricao,
+            imagemUrlPerfil: usuario.imagemUrlPerfil,
+            token: token
+        });
+    } catch (erro) {
+        console.log(erro);
+        res.status(500).json(erro.sqlMessage || erro.message);
     }
 }
 
-function atualizar(req, res) {
+async function atualizar(req, res) {
     var idUsuario = req.params.idUsuario;
     var nome = req.body.nome;
     var email = req.body.email;
@@ -72,27 +80,29 @@ function atualizar(req, res) {
     var imagemUrlPerfil = req.body.imagemUrlPerfil;
     var senha = req.body.senha;
 
-    if (idUsuario == undefined) {
-        res.status(400).send("O idUsuario está undefined!");
-    } else if (nome == undefined || nome == "") {
-        res.status(400).send("O nome está undefined!");
-    } else if (email == undefined || email == "") {
-        res.status(400).send("O email está undefined!");
-    } else {
-        usuarioModel.atualizar(idUsuario, nome, email, descricao, imagemUrlPerfil, senha)
-            .then(function (resultado) {
-                res.json(resultado);
-            })
-            .catch(function (erro) {
-                console.log(erro);
-                console.log("\nHouve um erro ao atualizar o perfil! Erro: ", erro.sqlMessage);
-                res.status(500).json(erro.sqlMessage);
-            });
+    if (!idUsuario || !nome || !email) {
+        return res.status(400).send("Dados obrigatórios ausentes!");
+    }
+
+    try {
+        var senhaHash = senha ? await bcrypt.hash(senha, 10) : null;
+        var resultado = await usuarioModel.atualizar(
+            idUsuario,
+            nome,
+            email,
+            descricao,
+            imagemUrlPerfil,
+            senhaHash
+        );
+        res.json(resultado);
+    } catch (erro) {
+        console.log(erro);
+        res.status(500).json(erro.sqlMessage || erro.message);
     }
 }
 
 module.exports = {
-    autenticar,
     cadastrar,
+    autenticar,
     atualizar
-}
+};
