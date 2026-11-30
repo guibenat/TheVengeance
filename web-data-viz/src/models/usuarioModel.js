@@ -13,15 +13,18 @@ function autenticar(email) {
 
 // Coloque os mesmos parâmetros aqui. Vá para a let instrucaoSql
 function cadastrar(nome, email, senhaHash) {
+    let nomeFormatado = nome.replace(/'/g, "''")
+    var emailFormatado = email.replace(/'/g, "''");
+
     let instrucaoSql = `
         INSERT INTO usuario (nome, email, senha) 
-        VALUES ('${nome}', '${email}', '${senha}');
+        VALUES ('${nome}', '${email}', '${senhaHash}');
     `;
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);
 }
 
-function atualizar(idUsuario, nome, email, descricao, imagemUrlPerfil, senha) {
+function atualizar(idUsuario, nome, email, descricao, imagemUrlPerfil, senhaHash) {
     let nomeFormatado = nome.replace(/'/g, "''");
     let emailFormatado = email.replace(/'/g, "''");
     let descricaoFormatada = descricao ? descricao.replace(/'/g, "''") : "";
@@ -33,7 +36,7 @@ function atualizar(idUsuario, nome, email, descricao, imagemUrlPerfil, senha) {
             email = '${emailFormatado}', 
             descricao = '${descricaoFormatada}', 
             imagemUrlPerfil = '${imagemFormatada}'
-            ${senha ? `, senha = '${senha.replace(/'/g, "''")}'` : ""}
+            ${senhaHash ? `, senha = '${senhaHash.replace(/'/g, "''")}'` : ""}
         WHERE idUsuario = ${idUsuario};
     `;
 
