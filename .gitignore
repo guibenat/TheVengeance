@@ -3,3 +3,4 @@ package-lock.json
 .env
 .env.dev
 .git.zip
+JWT_SECRET=benasdev1234
