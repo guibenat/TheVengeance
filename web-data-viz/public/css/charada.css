@@ -46,6 +46,16 @@ header {
   transform: scale(1.05);
 }
 
+.nav-links {
+  display: flex;
+  align-items: center;
+}
+
+.navbar .auth-links {
+  gap: 30px;
+  padding-right: 30px;
+}
+
 .nav-links ul {
   display: flex;
   align-items: center;
@@ -102,6 +112,7 @@ header {
 .user-badge img {
   width: 32px;
   height: 32px;
+  margin: 0;
   border-radius: 50%;
   object-fit: cover;
   display: block;
